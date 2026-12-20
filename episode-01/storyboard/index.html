@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAYA HD storyboard</title>
+<meta name="claude:search" content="Storyboard for Episode 1 of a stick-figure animated short: a hero in a red hoodie wakes up inside a 3D program, fights the mouse cursor, then befriends it. Twenty rendered panels with timecodes, actions, camera moves and sounds, plus nine 3D blocking frames. Dark software-interface look with red and orange accents, like an animation shot list or animatic sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f4,#1c1c20);--panel:light-dark(#ffffff,#26262b);--ink:light-dark(#141418,#ececf0);--dim:light-dark(#5f5f69,#9a9aa4);--red:#e8262f;--sel:#ff9a1f;--line:light-dark(#dcdce2,#34343a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Helvetica,Arial,sans-serif;overflow-x:clip}
+header{background:#18181b;color:#f4f4f6}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;align-items:center;padding:40px 0 44px}
+h1{font:400 clamp(40px,6vw,64px)/1.02 "Archivo Black",Arial,sans-serif;margin:0;color:var(--red)}
+h1 span{display:block;color:#f4f4f6;font-size:.5em;margin-top:10px}
+.top p{color:#b9b9c0;max-width:46ch;margin:18px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:#b9b9c0}
+.facts b{color:#fff;font-weight:600}
+.hero{margin:0}
+.hero img{width:100%;display:block;border-radius:10px;outline:3px solid var(--sel);outline-offset:-3px}
+.hero figcaption{font-size:13px;color:#9a9aa4;margin-top:8px}
+nav.scroll{display:flex;gap:8px;padding:14px 0;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{border-color:var(--sel)}
+h2{font:400 30px/1.1 "Archivo Black",Arial,sans-serif;margin:36px 0 6px}
+.sub{color:var(--dim);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.card .b{padding:12px 14px 14px}
+.card .t{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.card .t b{color:var(--red);font-weight:600}
+.card h3{font-size:16px;margin:4px 0 8px;line-height:1.35;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tags span{padding:2px 8px;border-radius:5px;background:var(--bg);color:var(--dim)}
+.tags .slam{background:var(--red);color:#fff}
+.tags .quiet{background:transparent;border:1px dashed var(--dim)}
+.acts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0 4px}
+.acts div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 8px;font-size:13px}
+.acts div b{display:block;color:var(--red);font-size:12px}
+footer{color:var(--dim);font-size:13px;padding:40px 0}
+@media(max-width:760px){.top{grid-template-columns:1fr}.acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>KAYA HD<span>Episode 1 — Hello, World</span></h1>
+      <p>A stick figure in a red hoodie wakes up inside a 3D program, gets bullied by the mouse Cursor, wins the fight, then fixes the broken Cursor and becomes its friend. No dialogue: action and sound only.</p>
+      <div class="facts"><span><b>60 s</b> runtime</span><span><b>1920×1080</b> · 30 fps</span><span><b>3</b> camera slams</span><span><b>2</b> silences</span></div>
+    </div>
+    <figure class="hero">
+      <img src="panel_0452.png" alt="Wide shot: the 3D program interface is revealed around KAYA HD, who has a question-mark bubble over his head">
+      <figcaption>Panel 4, the signature shot: the camera pulls back to reveal he's inside the program.</figcaption>
+    </figure>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="scroll"><a href="#acts">Story in 7 acts</a><a href="#panels">20 panels</a><a href="#blender">Blender blocking</a></nav>
+
+  <h2 id="acts">Story in 7 acts</h2>
+  <p class="sub">Seconds into the episode.</p>
+  <div class="acts" id="actrow"></div>
+
+  <h2 id="panels">Storyboard panels</h2>
+  <p class="sub">Rendered directly from the Remotion project. The numbers are video frames at 30 fps.</p>
+  <div class="grid" id="grid"></div>
+
+  <h2 id="blender">Blender blocking</h2>
+  <p class="sub">The same beats blocked in 3D by <code>kaya_hd_ep01_scene.py</code>, rendered in EEVEE with Freestyle outlines.</p>
+  <div class="grid" id="bgrid"></div>
+</main>
+<footer class="wrap">Kaya HD · Episode 1 storyboard. Original character and story; every sound is synthesized in code.</footer>
+<script>
+{
+  const acts = [["0–5", "Boot"], ["5–17", "Where am I?"], ["17–27", "The Cursor"], ["27–38", "The fight"], ["38–44", "Broken"], ["44–54", "Friends"], ["54–60", "Goodnight"]];
+  const P = [
+    [100, "Asleep on the endless grid. z z Z.", "Close-up drift", "Hum, snores"],
+    [270, "Awake. Stomps, and the grid ripples.", "Medium", "Blinks, ping"],
+    [350, "Pokes the cube. It flashes orange and wobbles.", "Tracking follow", "Steps, click"],
+    [452, "The camera pulls back: he's inside a 3D program. ?!", "Zoom-out reveal", "Whoosh, pop", "quiet"],
+    [560, "The Cursor clicks him: selected, with a move gizmo.", "Medium", "Click"],
+    [720, "Dragged, shrunk to tiny, ballooned huge.", "Medium", "Scrape, squeaks, boing"],
+    [800, "Angry leap punch. The Cursor dodges. Faceplant.", "Push-in", "Growl, whoosh, thud"],
+    [850, "Right-click menu: Add Mesh, Duplicate, Delete.", "Wide", "Click, pop"],
+    [916, "Shapes rain down. A cube lands on his head.", "Wide", "Bonks"],
+    [975, "Swings the cone like a bat. CRACK!", "Slam 1", "Crack", "slam"],
+    [1060, "The busy-spinner Cursor charges. Rodeo ride!", "Whip pans", "Whirr, whooshes"],
+    [1092, "Both crash into the timeline. CRASH!", "Slam 2", "Crash, rumble", "slam"],
+    [1210, "Dazed. The Cursor lies broken, tip bent.", "Low, still", "Silence, sad blip", "quiet"],
+    [1285, "He kneels and looks at his fist. A held breath.", "Slow push-in", "Nothing", "quiet"],
+    [1340, "Tip fixed. The Cursor revives as a hand pointer.", "Pull out", "Pop, sparkle, chirp"],
+    [1393, "The Cursor clicks Play. The music starts.", "Medium", "Click, music"],
+    [1475, "HIGH FIVE! The outliner tags Cursor ♥ friend.", "Slam 3", "Clap, sparkle", "slam"],
+    [1560, "Dance party. The props bounce on the beat.", "Slow push", "Music"],
+    [1670, "Bedtime, with the Cursor as his pillow.", "Ease in", "Yawn, snore"],
+    [1760, "Power off. Title: KAYA HD.", "Static", "Zip, ding"]
+  ];
+  const B = [[100, "Asleep"], [340, "Walk to the cube"], [452, "Reveal, wide"], [640, "Dragged"], [975, "Bat swing"], [1092, "Crash"], [1292, "Push-in"], [1475, "High five"], [1690, "Goodnight"]];
+  const pad = n => String(n).padStart(4, "0");
+  const tc = f => { const s = f / 30; return Math.floor(s / 60) + ":" + (s % 60).toFixed(1).padStart(4, "0"); };
+  document.getElementById("actrow").innerHTML = acts.map(([t, n], i) => `<div><b>${i + 1} · ${t}</b>${n}</div>`).join("");
+  document.getElementById("grid").innerHTML = P.map(([f, a, cam, sfx, k], i) => `
+    <article class="card"><img loading="lazy" src="panel_${pad(f)}.png" alt="Panel ${i + 1}: ${a}">
+    <div class="b"><div class="t"><b>Panel ${i + 1}</b><span>${tc(f)} · frame ${f}</span></div>
+    <h3>${a}</h3><div class="tags"><span class="${k === "slam" ? "slam" : ""}">${cam}</span><span class="${k === "quiet" ? "quiet" : ""}">${sfx}</span></div></div></article>`).join("");
+  document.getElementById("bgrid").innerHTML = B.map(([f, a]) => `
+    <article class="card"><img loading="lazy" src="blender_f${pad(f)}.png" alt="Blender frame ${f}: ${a}">
+    <div class="b"><div class="t"><b>${a}</b><span>${tc(f)} · frame ${f}</span></div></div></article>`).join("");
+}
+</script>
+</body>
+</html>
