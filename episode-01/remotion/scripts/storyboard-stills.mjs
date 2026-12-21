@@ -15,8 +15,9 @@ mkdirSync(outDir, { recursive: true });
 
 const serveUrl = await bundle({ entryPoint: join(root, "src/index.ts") });
 const composition = await selectComposition({ serveUrl, id: "Episode01" });
+const K = composition.fps / 30; // panel numbers are storyboard frames (30 fps)
 for (const frame of frames) {
   const output = join(outDir, `panel_${String(frame).padStart(4, "0")}.png`);
-  await renderStill({ composition, serveUrl, output, frame, scale: 0.5 });
+  await renderStill({ composition, serveUrl, output, frame: Math.round(frame * K), scale: 0.5 });
   console.log("rendered", output);
 }

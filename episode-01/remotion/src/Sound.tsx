@@ -1,5 +1,8 @@
 import React from "react";
 import { Audio, Sequence, interpolate, staticFile } from "remotion";
+import { FPS, RENDER_FPS } from "./theme";
+
+const K = RENDER_FPS / FPS; // storyboard frames -> output frames
 
 // [frame, sfx file, volume] — every visible action gets a sound.
 // Silences: f480-510 and f1100-1200 (the crash rumble rings into the second one = L-cut).
@@ -73,11 +76,11 @@ export const CUES: [number, string, number][] = [
 ];
 
 const Hum: React.FC<{ from: number; to: number; vol: number }> = ({ from, to, vol }) => (
-  <Sequence from={from} durationInFrames={to - from}>
+  <Sequence from={from * K} durationInFrames={(to - from) * K}>
     <Audio
       src={staticFile("sfx/hum.wav")}
       loop
-      volume={(f) => interpolate(f, [0, 20, to - from - 6, to - from], [0, vol, vol, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+      volume={(f) => interpolate(f / K, [0, 20, to - from - 6, to - from], [0, vol, vol, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
     />
   </Sequence>
 );
@@ -88,15 +91,15 @@ export const Sound: React.FC = () => (
     <Hum from={510} to={1090} vol={0.2} />
     <Hum from={1215} to={1400} vol={0.15} />
     {CUES.map(([f, name, vol], i) => (
-      <Sequence key={i} from={f} durationInFrames={120} name={name}>
+      <Sequence key={i} from={f * K} durationInFrames={120 * K} name={name}>
         <Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} />
       </Sequence>
     ))}
     {/* the reward: music only plays after the friendship turn */}
-    <Sequence from={1400} durationInFrames={300} name="music">
+    <Sequence from={1400 * K} durationInFrames={300 * K} name="music">
       <Audio
         src={staticFile("sfx/music.wav")}
-        volume={(f) => interpolate(f, [0, 4, 220, 280], [0, 0.6, 0.6, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+        volume={(f) => interpolate(f / K, [0, 4, 220, 280], [0, 0.6, 0.6, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
       />
     </Sequence>
   </>

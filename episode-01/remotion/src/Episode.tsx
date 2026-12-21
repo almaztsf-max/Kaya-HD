@@ -1,12 +1,15 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, interpolate } from "remotion";
-import { C, W, H, FLOOR_Y } from "./theme";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
+import { C, W, H, FLOOR_Y, FPS } from "./theme";
 import { kf, prog, E, hash } from "./anim";
 import { KayaHD, headPos, fistPos, HIP_H } from "./components/KayaHD";
 import { Cursor } from "./components/Cursor";
 import { Viewport, AppChrome } from "./components/AppUI";
 import { Cube, Sphere, Cone, Gizmo, ContextMenu, Zzz, Exclaim, Dust, Sparkle, ImpactStar, Ripple, SpeedLines } from "./components/Props";
 import { kayaPose, cursorState, sphereState, coneState, cube1State, cube2State, camera } from "./tracks";
+import { beat, danceW } from "./tracks";
+import { Disco, Confetti, Motes } from "./components/Party";
+import { look, PAL, PARTY } from "./color";
 import { Sound } from "./Sound";
 
 const FONT_DISPLAY = "Arial Black, Helvetica Neue, Arial, sans-serif";
@@ -28,7 +31,9 @@ const World: React.FC<{ frame: number }> = ({ frame }) => {
 
   return (
     <g>
-      <Viewport ripple={frame >= 280 && frame < 330 ? frame - 280 : 0} />
+      <Viewport frame={frame} ripple={frame >= 280 && frame < 330 ? frame - 280 : 0} />
+      <Motes frame={frame} color={look(frame).glow} />
+      <Disco b={beat(frame)} op={0.85 * kf(frame, [[1404, 0], [1424, 1], [1606, 1], [1630, 0]])} />
       <AppChrome
         playFrame={playing ? frame - 1393 : 0}
         playing={playing}
@@ -43,7 +48,7 @@ const World: React.FC<{ frame: number }> = ({ frame }) => {
       )}
 
       <Cube x={cube1.x} y={cube1.y} rot={cube1.rot} outline={cube1.outline} />
-      {cube2 && <Cube x={cube2.x} y={cube2.y} size={80} rot={cube2.rot} sy={cube2.sy} />}
+      {cube2 && <Cube x={cube2.x} y={cube2.y} size={80} rot={cube2.rot} sy={cube2.sy} pal={PAL.yellow} />}
       {sph && <Sphere x={sph.x} y={sph.y} spin={sph.spin} />}
       {cone && frame < 949 && <Cone x={cone.x} y={cone.y} rot={cone.rot} />}
 
@@ -76,6 +81,7 @@ const World: React.FC<{ frame: number }> = ({ frame }) => {
       <ImpactStar x={752} y={590} t={frame - 975} size={1.4} label="CRACK!" />
       <ImpactStar x={950} y={440} t={frame - 990} size={1.0} label="BONK" />
       <ImpactStar x={860} y={1000} t={frame - 1092} size={2.0} label="CRASH!" />
+      <Confetti t={frame - 1475} />
       <Sparkle x={cur.x + 6} y={cur.y + 6} t={frame - 1305} n={8} />
       <Sparkle x={760} y={500} t={frame - 1475} n={14} size={1.6} color={C.hoodie} />
       {frame >= 1475 && frame < 1490 && (
@@ -93,12 +99,23 @@ const Title: React.FC<{ frame: number }> = ({ frame }) => {
   const o2 = prog(frame, 1724, 1740, E.out);
   const o3 = prog(frame, 1745, 1760, E.out);
   // mini KAYA HD icon pose
-  const icon = { ...kayaPose(1419), x: 0, y: 0, face: 1, eyes: "happy" as const, afS: 165, afE: 0, abS: -20, outline: 0, scale: 1, sx: 1, sy: 1, rot: 0 };
+  const icon = { ...kayaPose(1419), x: 0, y: 0, face: 1, eyes: "happy" as const, afS: -25, afE: 10, abS: 140 + Math.sin(frame * 0.35) * 14, abE: 15, outline: 0, scale: 1, sx: 1, sy: 1, rot: 0 };
   return (
     <AbsoluteFill style={{ backgroundColor: C.black }}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+        <defs>
+          <radialGradient id="tbg" cx="50%" cy="46%" r="75%">
+            <stop offset="0" stopColor="#ff7ab0" />
+            <stop offset="0.45" stopColor="#8a3fd6" />
+            <stop offset="1" stopColor="#2a1f86" />
+          </radialGradient>
+        </defs>
+        <rect width={W} height={H} fill="url(#tbg)" opacity={prog(frame, 1710, 1718, E.out)} />
+        {PARTY.concat(PARTY, PARTY).map((c, i) => (
+          <circle key={i} cx={hash(i + 31) * W} cy={hash(i + 77) * H + Math.sin(frame * 0.05 + i) * 18} r={(8 + hash(i + 5) * 22) * prog(frame, 1710 + i, 1726 + i, E.back)} fill={c} opacity={0.55} />
+        ))}
         <g transform={`translate(${W / 2 - 120} 470) scale(${s1})`}>
-          <text x={0} y={0} textAnchor="middle" fontFamily={FONT_DISPLAY} fontWeight={900} fontSize={180} fill={C.hoodie} letterSpacing={10}>
+          <text x={0} y={0} textAnchor="middle" fontFamily={FONT_DISPLAY} fontWeight={900} fontSize={180} fill="#ffd23f" stroke={C.uiLine} strokeWidth={14} paintOrder="stroke" strokeLinejoin="round" letterSpacing={10}>
             KAYA HD
           </text>
           <g transform="translate(600 -105) scale(1.35)">
@@ -108,7 +125,7 @@ const Title: React.FC<{ frame: number }> = ({ frame }) => {
         <text x={W / 2} y={600} textAnchor="middle" fontFamily="Helvetica Neue, Arial, sans-serif" fontSize={52} fill={C.white} opacity={o2}>
           Episode 1 — Hello, World
         </text>
-        <text x={W / 2} y={690} textAnchor="middle" fontFamily="Helvetica Neue, Arial, sans-serif" fontStyle="italic" fontSize={32} fill={C.uiTextDim} opacity={o3}>
+        <text x={W / 2} y={690} textAnchor="middle" fontFamily="Helvetica Neue, Arial, sans-serif" fontStyle="italic" fontSize={32} fill="#ffe3f2" opacity={o3}>
           to be continued…  ·  Kaya HD
         </text>
       </svg>
@@ -117,7 +134,8 @@ const Title: React.FC<{ frame: number }> = ({ frame }) => {
 };
 
 export const Episode01: React.FC = () => {
-  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const frame = (useCurrentFrame() * FPS) / fps; // storyboard time, fractional at 60 fps
   const cam = camera(frame);
 
   // CRT power on (f20-40) / off (f1680-1708): animated screen mask
@@ -135,7 +153,7 @@ export const Episode01: React.FC = () => {
   const dotFade = frame >= 1700 ? interpolate(frame, [1700, 1708], [1, 0], { extrapolateRight: "clamp" }) : 1;
 
   // boot glitch (f28-46): seeded horizontal jitter
-  const glitch = frame >= 28 && frame < 46 ? (hash(frame) - 0.5) * 30 : 0;
+  const glitch = frame >= 28 && frame < 46 ? (hash(Math.floor(frame)) - 0.5) * 30 : 0;
 
   const worldTf = `translate(${W / 2 + glitch} ${H / 2}) rotate(${cam.rot}) scale(${cam.zoom}) translate(${-cam.x} ${-cam.y})`;
 
@@ -149,7 +167,7 @@ export const Episode01: React.FC = () => {
             </clipPath>
             <radialGradient id="vig" cx="50%" cy="50%" r="75%">
               <stop offset="60%" stopColor="#000" stopOpacity={0} />
-              <stop offset="100%" stopColor="#000" stopOpacity={0.45} />
+              <stop offset="100%" stopColor="#000" stopOpacity={0.22} />
             </radialGradient>
           </defs>
           <g clipPath="url(#crt)" opacity={dotFade}>
@@ -158,8 +176,8 @@ export const Episode01: React.FC = () => {
             </g>
             {glitch !== 0 && (
               <g opacity={0.35}>
-                <rect x={0} y={hash(frame + 1) * H} width={W} height={18} fill="#ff3b5c" />
-                <rect x={0} y={hash(frame + 2) * H} width={W} height={10} fill="#33e0ff" />
+                <rect x={0} y={hash(Math.floor(frame) + 1) * H} width={W} height={18} fill="#ff3b5c" />
+                <rect x={0} y={hash(Math.floor(frame) + 2) * H} width={W} height={10} fill="#33e0ff" />
               </g>
             )}
             <rect width={W} height={H} fill="url(#vig)" />

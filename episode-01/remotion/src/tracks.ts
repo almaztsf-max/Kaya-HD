@@ -139,7 +139,7 @@ const KAYA_KEYS: PoseKey[] = [
   { f: 1632, abS: 175, afS: 185, abE: 0, afE: 0, sy: 1.07, torso: -6 }, // yawn
   { f: 1644, abS: -10, afS: 10, abE: 8, afE: 10, sy: 1, torso: 0 },
   { f: 1652, ...crouch, y: 660 },
-  { f: 1664, ...lieBack, x: 760, y: LIE_Y, eyes: "closed", e: E.inOut }, // sleeps on the cursor pillow
+  { f: 1664, ...lieBack, x: 855, y: LIE_Y, eyes: "closed", e: E.inOut }, // sleeps on the cursor pillow
 ];
 
 // Pre-compute cumulative full poses
@@ -289,8 +289,8 @@ const CURSOR_KEYS: CKey[] = [
   { f: 1475, x: 760, y: 500, rot: 900, e: E.in }, // HIGH FIVE (hand flipped, fingertip on the fist)
   { f: 1490, x: 900, y: 540, rot: 720, e: E.out },
   { f: 1625, x: 900, y: 540 },
-  { f: 1645, x: 720, y: 600, scale: 1, rot: 720 },
-  { f: 1664, x: 610, y: 724, rot: 720 - 95, scale: 1.1, e: E.inOut }, // pillow
+  { f: 1645, x: 800, y: 600, scale: 1, rot: 720 },
+  { f: 1664, x: 705, y: 724, rot: 720 - 95, scale: 1.1, e: E.inOut }, // pillow
 ];
 const C_FIELDS = ["x", "y", "rot", "scale", "squash", "opacity"] as const;
 const C_TRACKS: Record<(typeof C_FIELDS)[number], Key[]> = { x: [], y: [], rot: [], scale: [], squash: [], opacity: [] };
@@ -453,14 +453,29 @@ const CAM: CamKey[] = [
   [1418, 820, 580, 1.3, E.out],
   [1600, 800, 560, 1.5, E.linear],
   [1625, 760, 600, 1.5],
-  [1690, 690, 640, 1.85, E.inOut],
+  [1690, 790, 640, 1.85, E.inOut],
 ];
 const SLAMS = [975, 1092, 1475]; // max 3 whole-frame slams
 
+/** Camera track averaged over a short window so moves glide through keys instead of stopping on them. */
+const glide = (frame: number, keys: Key[], r = 5) => {
+  let sum = 0;
+  let ws = 0;
+  for (let i = -r; i <= r; i++) {
+    const w = 1 + Math.cos((Math.PI * i) / (r + 1));
+    sum += kf(frame + i, keys) * w;
+    ws += w;
+  }
+  return sum / ws;
+};
+const CAM_X = CAM.map(([f, x, , , e]) => [f, x, e] as Key);
+const CAM_Y = CAM.map(([f, , y, , e]) => [f, y, e] as Key);
+const CAM_Z = CAM.map(([f, , , z, e]) => [f, z, e] as Key);
+
 export function camera(frame: number) {
-  const x = kf(frame, CAM.map(([f, x, , , e]) => [f, x, e] as Key));
-  const y = kf(frame, CAM.map(([f, , y, , e]) => [f, y, e] as Key));
-  let zoom = kf(frame, CAM.map(([f, , , z, e]) => [f, z, e] as Key));
+  const x = glide(frame, CAM_X);
+  const y = glide(frame, CAM_Y);
+  let zoom = glide(frame, CAM_Z);
   let sx = 0;
   let sy = 0;
   let rot = 0;

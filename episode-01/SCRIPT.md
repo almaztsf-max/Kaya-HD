@@ -2,7 +2,7 @@
 
 **Channel:** Kaya HD (YouTube)
 
-**Runtime:** 60 s · 1920×1080 · 30 fps (1800 frames)
+**Runtime:** 60 s · 1920×1080 · rendered at 60 fps (frame numbers below use a 30 fps clock, 1800 frames)
 **Dialogue:** none. Story is told through action, sound and timing.
 **Style:** stick-figure action-comedy inside a computer program. Clean vector line work, dark 3D-app UI, orange selection highlights, snappy squash-and-stretch.
 

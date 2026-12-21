@@ -1,15 +1,17 @@
 import React from "react";
 import { C } from "../theme";
 import { hash } from "../anim";
+import { PAL, PARTY, Tri } from "../color";
 
 /** Low-poly cube seen in 3/4 view. (x,y) = bottom-centre on the floor. */
-export const Cube: React.FC<{ x: number; y: number; size?: number; rot?: number; outline?: number; sy?: number }> = ({
+export const Cube: React.FC<{ x: number; y: number; size?: number; rot?: number; outline?: number; sy?: number; pal?: Tri }> = ({
   x,
   y,
   size = 100,
   rot = 0,
   outline = 0,
   sy = 1,
+  pal = PAL.cyan,
 }) => {
   const s = size / 2;
   const d = size * 0.32; // depth offset
@@ -26,9 +28,9 @@ export const Cube: React.FC<{ x: number; y: number; size?: number; rot?: number;
           <path d={side} />
         </g>
       )}
-      <path d={front} fill={C.meshMid} stroke={C.uiLine} strokeWidth={2} strokeLinejoin="round" />
-      <path d={top} fill={C.meshLight} stroke={C.uiLine} strokeWidth={2} strokeLinejoin="round" />
-      <path d={side} fill={C.meshDark} stroke={C.uiLine} strokeWidth={2} strokeLinejoin="round" />
+      <path d={front} fill={pal.mid} stroke={C.uiLine} strokeWidth={2} strokeLinejoin="round" />
+      <path d={top} fill={pal.light} stroke={C.uiLine} strokeWidth={2} strokeLinejoin="round" />
+      <path d={side} fill={pal.dark} stroke={C.uiLine} strokeWidth={2} strokeLinejoin="round" />
       {outline > 0 && <circle cx={0} cy={-size / 2} r={4} fill={C.select} opacity={outline} />}
     </g>
   );
@@ -39,13 +41,13 @@ export const Sphere: React.FC<{ x: number; y: number; r?: number; spin?: number 
   <g transform={`translate(${x} ${y})`}>
     <defs>
       <radialGradient id="sph" cx="35%" cy="30%" r="75%">
-        <stop offset="0%" stopColor="#e6e6ea" />
-        <stop offset="70%" stopColor={C.sphere} />
-        <stop offset="100%" stopColor="#6e6e77" />
+        <stop offset="0%" stopColor={PAL.pink.light} />
+        <stop offset="70%" stopColor={PAL.pink.mid} />
+        <stop offset="100%" stopColor={PAL.pink.dark} />
       </radialGradient>
     </defs>
     <circle r={r} fill="url(#sph)" stroke={C.uiLine} strokeWidth={2} />
-    <g transform={`rotate(${spin})`} stroke="#8d8d96" strokeWidth={1.4} fill="none" opacity={0.7}>
+    <g transform={`rotate(${spin})`} stroke="#ffe3f2" strokeWidth={1.4} fill="none" opacity={0.7}>
       <ellipse rx={r} ry={r * 0.35} />
       <ellipse rx={r * 0.35} ry={r} />
       <line x1={-r} y1={0} x2={r} y2={0} />
@@ -58,9 +60,9 @@ export const Cone: React.FC<{ x: number; y: number; h?: number; rot?: number }> 
   const r = h * 0.38;
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot})`}>
-      <path d={`M${-r} 0 L0 ${-h} L${r} 0 Z`} fill={C.cone} stroke={C.uiLine} strokeWidth={2} strokeLinejoin="round" />
-      <path d={`M0 ${-h} L${r} 0 L${r * 0.3} 0 Z`} fill={C.meshDark} opacity={0.6} />
-      <ellipse cx={0} cy={0} rx={r} ry={r * 0.28} fill={C.meshMid} stroke={C.uiLine} strokeWidth={2} />
+      <path d={`M${-r} 0 L0 ${-h} L${r} 0 Z`} fill={PAL.green.mid} stroke={C.uiLine} strokeWidth={2} strokeLinejoin="round" />
+      <path d={`M0 ${-h} L${r} 0 L${r * 0.3} 0 Z`} fill={PAL.green.dark} opacity={0.8} />
+      <ellipse cx={0} cy={0} rx={r} ry={r * 0.28} fill={PAL.green.light} stroke={C.uiLine} strokeWidth={2} />
     </g>
   );
 };
@@ -147,7 +149,7 @@ export const Dust: React.FC<{ x: number; y: number; t: number; n?: number; sprea
             cx={x + Math.cos(a) * dist}
             cy={y + Math.sin(a) * dist * 0.45}
             r={r}
-            fill="#cfcfd6"
+            fill={i % 3 ? "#fff3dc" : "#ffd9a0"}
             opacity={(1 - k) * 0.8}
           />
         );
@@ -179,7 +181,7 @@ export const Sparkle: React.FC<{ x: number; y: number; t: number; n?: number; co
           <path
             key={i}
             d={`M${cx} ${cy - r * 1.6} L${cx + r * 0.4} ${cy - r * 0.4} L${cx + r * 1.6} ${cy} L${cx + r * 0.4} ${cy + r * 0.4} L${cx} ${cy + r * 1.6} L${cx - r * 0.4} ${cy + r * 0.4} L${cx - r * 1.6} ${cy} L${cx - r * 0.4} ${cy - r * 0.4} Z`}
-            fill={i % 2 ? color : C.white}
+            fill={i % 3 === 0 ? C.white : i % 3 === 1 ? color : PARTY[i % PARTY.length]}
           />
         );
       })}
@@ -189,8 +191,8 @@ export const Sparkle: React.FC<{ x: number; y: number; t: number; n?: number; co
 
 /** Impact star (comic "BONK" flash). */
 export const ImpactStar: React.FC<{ x: number; y: number; t: number; size?: number; label?: string }> = ({ x, y, t, size = 1, label }) => {
-  if (t < 0 || t > 10) return null;
-  const k = t / 10;
+  if (t < 0 || t > 16) return null;
+  const k = t / 16;
   const r1 = 60 * size * (0.6 + k * 0.6);
   const r2 = r1 * 0.5;
   const pts = Array.from({ length: 16 })
@@ -201,10 +203,10 @@ export const ImpactStar: React.FC<{ x: number; y: number; t: number; size?: numb
     })
     .join(" ");
   return (
-    <g opacity={1 - k * 0.7}>
+    <g opacity={Math.min(1, (1 - k) * 2.5)}>
       <polygon points={pts} fill={C.selectActive} stroke={C.ink} strokeWidth={3} />
       {label && (
-        <text x={x} y={y + 10} textAnchor="middle" fontSize={30 * size} fontWeight={900} fontFamily="Arial Black, Arial, sans-serif" fill={C.hoodie} stroke={C.ink} strokeWidth={1.5}>
+        <text x={x} y={y + 10} textAnchor="middle" fontSize={34 * size} fontWeight={900} fontFamily="Arial Black, Arial, sans-serif" fill="#fff" stroke={C.hoodieDark} strokeWidth={9 * size} paintOrder="stroke" strokeLinejoin="round">
           {label}
         </text>
       )}

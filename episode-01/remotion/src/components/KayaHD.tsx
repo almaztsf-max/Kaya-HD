@@ -228,6 +228,8 @@ export const KayaHD: React.FC<{ p: Pose }> = ({ p }) => {
           <Figure p={p} st={{ color: C.select, extra: 7 }} />
         </g>
       )}
+      {/* thin cream sticker rim so the ink limbs read on every background */}
+      {p.outline < 0.99 && <Figure p={p} st={{ color: "#fff4e0", extra: 4.5 }} />}
       <Figure p={p} st={{ extra: 0 }} />
     </g>
   );

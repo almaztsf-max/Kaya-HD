@@ -43,7 +43,7 @@ npm install
 npm run render
 ```
 
-The finished video is saved to `episode-01/remotion/out/kaya-hd-episode-01.mp4` (1920×1080, 30 fps, 60 s, with sound). The first render downloads a small headless browser and takes a few minutes.
+The finished video is saved to `episode-01/remotion/out/kaya-hd-episode-01-final.mp4` (1920×1080, 60 fps, 60 s, with sound). The first render downloads a small headless browser and takes a few minutes.
 
 ### Preview and tweak in the browser (optional)
 ```bash

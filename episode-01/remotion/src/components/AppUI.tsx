@@ -1,41 +1,56 @@
 import React from "react";
 import { C, UI, W, H, HORIZON_Y } from "../theme";
+import { look, PARTY } from "../color";
 
 const FONT = "Inter, Helvetica, Arial, sans-serif";
 const VP = { x0: UI.toolW, y0: UI.top, x1: UI.rightX, y1: UI.timelineY };
 const VCX = (VP.x0 + VP.x1) / 2;
 
 /** Viewport background + perspective grid (drawn under the characters). */
-export const Viewport: React.FC<{ ripple?: number }> = ({ ripple = 0 }) => {
+export const Viewport: React.FC<{ frame: number; ripple?: number }> = ({ frame, ripple = 0 }) => {
+  const L = look(frame);
   const lines: React.ReactNode[] = [];
   // receding lines toward vanishing point
   for (let i = -26; i <= 26; i++) {
     const xb = VCX + i * 120;
-    lines.push(<line key={"r" + i} x1={VCX + i * 6} y1={HORIZON_Y} x2={xb} y2={VP.y1 + 40} stroke={i % 5 === 0 ? C.gridMajor : C.grid} strokeWidth={i % 5 === 0 ? 2 : 1.2} />);
+    lines.push(<line key={"r" + i} x1={VCX + i * 6} y1={HORIZON_Y} x2={xb} y2={VP.y1 + 40} stroke={L.grid} opacity={i % 5 === 0 ? 0.6 : 0.3} strokeWidth={i % 5 === 0 ? 2 : 1.2} />);
   }
   // horizontal lines at perspective depths
-  for (let n = 0; n < 26; n++) {
+  for (let n = 0; n < 70; n++) {
     const y = HORIZON_Y + 900 / (n * 0.55 + 1.6);
     if (y > VP.y1 + 40) continue;
     const wob = ripple ? Math.sin(n * 1.3 - ripple * 0.5) * Math.max(0, 6 - ripple * 0.15) : 0;
-    lines.push(<line key={"h" + n} x1={VP.x0} y1={y + wob} x2={VP.x1} y2={y + wob} stroke={n % 4 === 0 ? C.gridMajor : C.grid} strokeWidth={1.2} />);
+    lines.push(<line key={"h" + n} x1={VP.x0} y1={y + wob} x2={VP.x1} y2={y + wob} stroke={L.grid} opacity={(n % 4 === 0 ? 0.55 : 0.3) * Math.min(1, (y - HORIZON_Y) / 90)} strokeWidth={1.2} />);
   }
   return (
     <g>
       <defs>
         <linearGradient id="vpbg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={C.viewportTop} />
-          <stop offset={(HORIZON_Y - VP.y0) / (VP.y1 - VP.y0)} stopColor="#34343a" />
-          <stop offset="1" stopColor={C.viewport} />
+          <stop offset="0" stopColor={L.top} />
+          <stop offset="0.62" stopColor={L.mid} />
+          <stop offset="1" stopColor={L.low} />
         </linearGradient>
+        <linearGradient id="floorbg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={L.low} />
+          <stop offset="0.12" stopColor={L.far} />
+          <stop offset="1" stopColor={L.near} />
+        </linearGradient>
+        <radialGradient id="hglow">
+          <stop offset="0" stopColor={L.glow} stopOpacity={0.95} />
+          <stop offset="0.35" stopColor={L.glow} stopOpacity={0.45} />
+          <stop offset="1" stopColor={L.glow} stopOpacity={0} />
+        </radialGradient>
         <clipPath id="vpclip">
           <rect x={VP.x0} y={VP.y0} width={VP.x1 - VP.x0} height={VP.y1 - VP.y0} />
         </clipPath>
       </defs>
       {/* outside the app window */}
       <rect x={-2000} y={-2000} width={W + 4000} height={H + 4000} fill={C.black} />
-      <rect x={VP.x0} y={VP.y0} width={VP.x1 - VP.x0} height={VP.y1 - VP.y0} fill="url(#vpbg)" />
+      <rect x={VP.x0} y={VP.y0} width={VP.x1 - VP.x0} height={HORIZON_Y - VP.y0 + 1} fill="url(#vpbg)" />
       <g clipPath="url(#vpclip)">
+        <ellipse cx={VCX} cy={HORIZON_Y} rx={620} ry={210} fill="url(#hglow)" />
+        <rect x={VP.x0} y={HORIZON_Y} width={VP.x1 - VP.x0} height={VP.y1 - HORIZON_Y} fill="url(#floorbg)" />
+        <ellipse cx={VCX} cy={HORIZON_Y} rx={760} ry={90} fill="url(#hglow)" opacity={0.55} />
         {lines}
         {/* red X axis + green Y axis */}
         <line x1={VP.x0} y1={690} x2={VP.x1} y2={690} stroke={C.axisX} strokeWidth={2.5} opacity={0.85} />
@@ -111,7 +126,7 @@ export const AppChrome: React.FC<{
       {Array.from({ length: 8 }).map((_, i) => (
         <g key={i} transform={`translate(14 ${UI.top + 18 + i * 52})`}>
           <rect width={36} height={36} rx={6} fill={i === 0 ? C.playhead : C.uiPanel2} />
-          <rect x={10} y={10} width={16} height={16} rx={3} fill="none" stroke={C.uiText} strokeWidth={2} transform={i % 2 ? "rotate(45 18 18)" : undefined} />
+          <rect x={10} y={10} width={16} height={16} rx={3} fill="none" stroke={i === 0 ? "#fff" : PARTY[i % PARTY.length]} strokeWidth={2.6} transform={i % 2 ? "rotate(45 18 18)" : undefined} />
         </g>
       ))}
 
@@ -201,7 +216,7 @@ export const AppChrome: React.FC<{
       {/* keyframe diamonds */}
       {[0, 40, 75, 120, 160, 210].map((f, i) => {
         const x = tlX0 + (f / totalF) * (tlX1 - tlX0);
-        return <rect key={i} x={x - 7} y={UI.timelineY + 100} width={14} height={14} fill={C.keyframe} transform={`rotate(45 ${x} ${UI.timelineY + 107})`} />;
+        return <rect key={i} x={x - 7} y={UI.timelineY + 100} width={14} height={14} fill={PARTY[i % PARTY.length]} stroke="#fff" strokeWidth={1.2} transform={`rotate(45 ${x} ${UI.timelineY + 107})`} />;
       })}
       {/* playhead */}
       <line x1={phX} y1={UI.timelineY + 44} x2={phX} y2={H} stroke={C.playhead} strokeWidth={2.5} />

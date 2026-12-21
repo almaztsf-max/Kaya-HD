@@ -8,7 +8,7 @@
     "prestudio": "node scripts/make-sfx.mjs",
     "studio": "remotion studio",
     "prerender": "node scripts/make-sfx.mjs",
-    "render": "remotion render Episode01 out/kaya-hd-episode-01.mp4 --codec=h264 --crf=18",
+    "render": "remotion render Episode01 out/kaya-hd-episode-01-final.mp4 --codec=h264 --crf=16 --color-space=bt709 --audio-bitrate=320k",
     "stills": "node scripts/storyboard-stills.mjs",
     "typecheck": "tsc --noEmit"
   },

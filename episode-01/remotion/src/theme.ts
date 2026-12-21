@@ -1,5 +1,6 @@
 // One place for colours, sizes and timing (claude-remotion-skill rule).
-export const FPS = 30;
+export const FPS = 30; // storyboard clock: all keyframes and cues are written in these frames
+export const RENDER_FPS = 60; // output frame rate (motion is sampled between storyboard frames)
 export const W = 1920;
 export const H = 1080;
 export const DURATION = 60 * FPS; // 1800 frames
@@ -8,24 +9,24 @@ export const s = (sec: number) => Math.round(sec * FPS); // seconds -> frames
 export const C = {
   black: "#0d0d10",
   ink: "#141418",
-  hoodie: "#e8262f",
-  hoodieDark: "#b0161f",
+  hoodie: "#ff2b3a",
+  hoodieDark: "#c2122a",
   white: "#f6f6f2",
   eye: "#ffffff",
   // 3D app UI (original, generic dark theme)
-  uiBg: "#232327",
-  uiPanel: "#2d2d32",
-  uiPanel2: "#36363c",
-  uiLine: "#18181b",
-  uiText: "#b9b9c0",
-  uiTextDim: "#7c7c85",
+  uiBg: "#2a2760",
+  uiPanel: "#37337a",
+  uiPanel2: "#4a45a0",
+  uiLine: "#17153a",
+  uiText: "#e4e2ff",
+  uiTextDim: "#a7a2e0",
   viewport: "#3a3a40",
   viewportTop: "#2b2b31",
   grid: "#4a4a52",
   gridMajor: "#55555e",
-  axisX: "#d9434d",
-  axisY: "#7fbf3f",
-  axisZ: "#3f7fd9",
+  axisX: "#ff4d5e",
+  axisY: "#7be84a",
+  axisZ: "#3f9bff",
   select: "#ff9a1f",
   selectActive: "#ffcf5a",
   meshLight: "#c9c9cf",
@@ -33,8 +34,8 @@ export const C = {
   meshDark: "#7d7d86",
   sphere: "#b8b8c0",
   cone: "#b0b0b8",
-  keyframe: "#e6c24a",
-  playhead: "#4a8cff",
+  keyframe: "#ffd23f",
+  playhead: "#2f9bff",
 };
 
 export const FLOOR_Y = 720; // characters stand on this world line
